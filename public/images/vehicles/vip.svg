@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGradVip" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020617" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="carGradVip" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="glassGradVip" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.2" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="24" fill="url(#bgGradVip)" />
+  <ellipse cx="400" cy="390" rx="330" ry="22" fill="#000" opacity="0.6" />
+  
+  <g transform="translate(95, 135)">
+    <path d="M 50 190 L 110 190 Q 140 100 230 85 L 430 85 Q 500 95 540 150 L 575 175 Q 590 185 590 205 L 590 220 L 10 220 L 10 200 Q 10 190 50 190 Z" fill="url(#carGradVip)" />
+    <path d="M 160 175 L 225 100 L 330 100 L 330 175 Z" fill="url(#glassGradVip)" stroke="#FBBF24" stroke-width="2" />
+    <path d="M 345 175 L 345 100 L 435 100 Q 480 110 505 175 Z" fill="url(#glassGradVip)" stroke="#FBBF24" stroke-width="2" />
+    
+    <circle cx="150" cy="220" r="46" fill="#020617" stroke="#475569" stroke-width="9" />
+    <circle cx="150" cy="220" r="20" fill="#F3F4F6" />
+    <circle cx="480" cy="220" r="46" fill="#020617" stroke="#475569" stroke-width="9" />
+    <circle cx="480" cy="220" r="20" fill="#F3F4F6" />
+    
+    <path d="M 570 180 Q 585 185 585 195 L 570 195 Z" fill="#FDE047" />
+    <path d="M 15 195 L 25 195 L 25 205 L 15 205 Z" fill="#EF4444" />
+  </g>
+  <text x="400" y="440" font-family="sans-serif" font-size="22" font-weight="bold" fill="#F8FAFC" text-anchor="middle">Ejecutivo VIP (Confort Premium)</text>
+</svg>

@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 217 33% 14%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 164 84% 32%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 25% 20%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 25% 22%;
+    --input: 215 25% 22%;
+    --ring: 164 84% 32%;
+    --radius: 1rem;
+
+    --duration-exit: 150ms;
+    --duration-enter: 210ms;
+    --duration-move: 400ms;
+  }
+}
+
+body {
+  background-color: #0b132b;
+  color: #f8fafc;
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Glassmorphism & Micro-animations */
+.glass-card {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-6px) scale(1.012);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 18px 40px -12px rgba(5, 150, 105, 0.35);
+}
+
+/* Halo que aparece bajo el cursor al pasar sobre una tarjeta */
+.glass-card-hover::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    rgba(16, 185, 129, 0.12),
+    transparent 60%
+  );
+}
+
+.glass-card-hover:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card-hover,
+  .glass-card-hover:hover {
+    transform: none;
+    transition: border-color 0.2s ease;
+  }
+}
+
+.tabular-numbers {
+  font-variant-numeric: tabular-nums;
+}
+
+/* View Transitions Keyframes & Animations */
+@keyframes fade {
+  from { filter: blur(4px); opacity: 0; }
+  to { filter: blur(0); opacity: 1; }
+}
+
+@keyframes slide-y {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scale-up {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes scale-down {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(0.95); opacity: 0; }
+}
+
+@keyframes slide {
+  from { translate: var(--slide-offset); }
+  to { translate: 0; }
+}
+
+::view-transition-old(.fade-out) {
+  animation: var(--duration-exit) ease-in fade reverse;
+}
+::view-transition-new(.fade-in) {
+  animation: var(--duration-enter) ease-out var(--duration-exit) both fade;
+}
+
+::view-transition-old(.scale-out) {
+  animation: var(--duration-exit) ease-in scale-down;
+}
+::view-transition-new(.scale-in) {
+  animation: var(--duration-enter) ease-out var(--duration-exit) both scale-up;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: var(--duration-move);
+}
+
+::view-transition-group(.text-morph) {
+  animation-duration: var(--duration-move);
+}
+::view-transition-old(.text-morph) {
+  display: none;
+}
+::view-transition-new(.text-morph) {
+  animation: none;
+  object-fit: none;
+  object-position: left top;
+}
+
+/*
+ * Por defecto el snapshot `root` (la página entera, header incluido) NO se anima.
+ * Sin esto, cada View Transition — por ejemplo un clic en el carrusel — hace un
+ * cross-fade de toda la página y parece que la web se recarga.
+ */
+::view-transition-group(root) {
+  animation-duration: 0s;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* El cambio de idioma sí anima la página completa (opt-in por transition type). */
+html:active-view-transition-type(lang-switch)::view-transition-group(root) {
+  animation-duration: var(--duration-move);
+}
+html:active-view-transition-type(lang-switch)::view-transition-old(root) {
+  animation: var(--duration-exit) ease-in both fade reverse;
+}
+html:active-view-transition-type(lang-switch)::view-transition-new(root) {
+  animation: var(--duration-enter) ease-out var(--duration-exit) both fade;
+}
+
+/* Deslizamiento direccional (carrusel: "siguiente" entra por la derecha) */
+::view-transition-new(.slide-from-right) {
+  --slide-offset: 48px;
+  animation:
+    var(--duration-enter) ease-out var(--duration-exit) both fade,
+    var(--duration-move) cubic-bezier(0.22, 1, 0.36, 1) both slide;
+}
+::view-transition-old(.slide-to-left) {
+  --slide-offset: -48px;
+  animation:
+    var(--duration-exit) ease-in both fade reverse,
+    var(--duration-move) cubic-bezier(0.22, 1, 0.36, 1) both slide reverse;
+}
+
+::view-transition-new(.slide-from-left) {
+  --slide-offset: -48px;
+  animation:
+    var(--duration-enter) ease-out var(--duration-exit) both fade,
+    var(--duration-move) cubic-bezier(0.22, 1, 0.36, 1) both slide;
+}
+::view-transition-old(.slide-to-right) {
+  --slide-offset: 48px;
+  animation:
+    var(--duration-exit) ease-in both fade reverse,
+    var(--duration-move) cubic-bezier(0.22, 1, 0.36, 1) both slide reverse;
+}
+
+/* Reveal on scroll (IntersectionObserver, ver components/ui/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

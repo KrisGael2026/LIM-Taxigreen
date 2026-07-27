@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <linearGradient id="carGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.2" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="24" fill="url(#bgGrad)" />
+  <!-- Road shadow -->
+  <ellipse cx="400" cy="390" rx="320" ry="25" fill="#000" opacity="0.4" />
+  
+  <!-- Car Silhouette: Sedan -->
+  <g transform="translate(100, 140)">
+    <!-- Main Body -->
+    <path d="M 60 180 L 120 180 Q 150 100 240 85 L 420 85 Q 490 95 530 145 L 560 170 Q 580 180 580 200 L 580 215 L 20 215 L 20 190 Q 20 180 60 180 Z" fill="url(#carGrad)" />
+    <!-- Windows -->
+    <path d="M 170 170 L 235 100 L 330 100 L 330 170 Z" fill="url(#glassGrad)" stroke="#34D399" stroke-width="2" />
+    <path d="M 345 170 L 345 100 L 425 100 Q 470 110 495 170 Z" fill="url(#glassGrad)" stroke="#34D399" stroke-width="2" />
+    <!-- Wheels -->
+    <circle cx="150" cy="215" r="45" fill="#0F172A" stroke="#334155" stroke-width="8" />
+    <circle cx="150" cy="215" r="20" fill="#94A3B8" />
+    <circle cx="470" cy="215" r="45" fill="#0F172A" stroke="#334155" stroke-width="8" />
+    <circle cx="470" cy="215" r="20" fill="#94A3B8" />
+    <!-- Headlight & Taillight -->
+    <path d="M 560 175 Q 575 180 575 190 L 560 190 Z" fill="#FDE047" />
+    <path d="M 25 185 L 35 185 L 35 195 L 25 195 Z" fill="#EF4444" />
+    <!-- Door handle & details -->
+    <line x1="280" y1="178" x2="310" y2="178" stroke="#047857" stroke-width="4" stroke-linecap="round" />
+    <line x1="390" y1="178" x2="420" y2="178" stroke="#047857" stroke-width="4" stroke-linecap="round" />
+  </g>
+  <text x="400" y="440" font-family="sans-serif" font-size="22" font-weight="bold" fill="#F8FAFC" text-anchor="middle">Sedán Confort (1 - 3 Pasajeros)</text>
+</svg>

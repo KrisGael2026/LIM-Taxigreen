@@ -1,0 +1,48 @@
+import { Vehicle } from "@/types";
+
+export const VEHICLES_CONFIG: Vehicle[] = [
+  {
+    id: "sedan",
+    name: "Sedán Confort",
+    tagline: "Ideal para 1 a 3 pasajeros con equipaje estándar",
+    passengers: 3,
+    luggage: 2,
+    airConditioning: true,
+    description: "Vehículos sedán modernos (Toyota Yaris/Camry), impecablemente mantenidos, climatizados y monitoreados vía GPS para trayectos ejecutivos e individuales.",
+    popularFor: ["Viajeros individuales", "Parejas", "Traslados ejecutivos al aeropuerto"],
+    image: "/images/vehicles/sedan.png",
+  },
+  {
+    id: "suv",
+    name: "SUV Confort Plus",
+    tagline: "Mayor espacio, baúl amplio y confort para 4 pasajeros",
+    passengers: 4,
+    luggage: 4,
+    airConditioning: true,
+    description: "Camionetas SUV amplias de alta gama (Toyota RAV4, Kia Sportage) con maletera expandida y amortiguación superior para trayectos largos y hoteles en Lima.",
+    popularFor: ["Familias con maletas grandes", "Turistas internacionales", "Viajes hacia el Sur Chico"],
+    image: "/images/vehicles/suv.png",
+  },
+  {
+    id: "van",
+    name: "Minivan Grupal",
+    tagline: "Capacidad para delegaciones y familias de hasta 10 personas",
+    passengers: 10,
+    luggage: 8,
+    airConditioning: true,
+    description: "Unidades ejecutivas de gran capacidad (Hyundai H1 / Toyota HiAce) con climatización bizona y espacio ideal para grupos con equipaje pesado.",
+    popularFor: ["Delegaciones corporativas", "Familias numerosas", "Equipos de producción o eventos"],
+    image: "/images/vehicles/van.png",
+  },
+  {
+    id: "vip",
+    name: "Ejecutivo VIP",
+    tagline: "Elegancia superior y chofer bilingüe bajo solicitud",
+    passengers: 3,
+    luggage: 3,
+    airConditioning: true,
+    description: "Servicio de transporte VIP premium (Mercedes-Benz S-Class / BMW) con vestiduras de cuero, agua embotellada, wi-fi y atención personalizada.",
+    popularFor: ["Directivos internacionales", "Diplomáticos", "Invitados de honor"],
+    image: "/images/vehicles/vip.png",
+  },
+];

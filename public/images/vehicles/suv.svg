@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGradSuv" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <linearGradient id="carGradSuv" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.2" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="24" fill="url(#bgGradSuv)" />
+  <ellipse cx="400" cy="395" rx="340" ry="25" fill="#000" opacity="0.4" />
+  
+  <!-- SUV Silhouette -->
+  <g transform="translate(90, 110)">
+    <path d="M 40 210 L 90 210 Q 120 90 210 70 L 450 70 Q 510 75 550 135 L 590 180 Q 610 195 610 220 L 610 235 L 10 235 L 10 215 Q 10 200 40 210 Z" fill="url(#carGradSuv)" />
+    <path d="M 150 180 L 210 90 L 330 90 L 330 180 Z" fill="url(#glassGrad)" stroke="#60A5FA" stroke-width="2" />
+    <path d="M 345 180 L 345 90 L 460 90 Q 500 100 525 180 Z" fill="url(#glassGrad)" stroke="#60A5FA" stroke-width="2" />
+    <!-- Roof Rack -->
+    <rect x="220" y="58" width="220" height="8" rx="4" fill="#94A3B8" />
+    <rect x="250" y="66" width="10" height="6" fill="#64748B" />
+    <rect x="410" y="66" width="10" height="6" fill="#64748B" />
+    <!-- SUV Wheels -->
+    <circle cx="150" cy="235" r="50" fill="#0F172A" stroke="#334155" stroke-width="9" />
+    <circle cx="150" cy="235" r="22" fill="#CBD5E1" />
+    <circle cx="490" cy="235" r="50" fill="#0F172A" stroke="#334155" stroke-width="9" />
+    <circle cx="490" cy="235" r="22" fill="#CBD5E1" />
+    <!-- Lights -->
+    <path d="M 590 190 Q 605 195 605 205 L 590 205 Z" fill="#FDE047" />
+    <path d="M 15 200 L 25 200 L 25 210 L 15 210 Z" fill="#EF4444" />
+  </g>
+  <text x="400" y="440" font-family="sans-serif" font-size="22" font-weight="bold" fill="#F8FAFC" text-anchor="middle">SUV Confort Plus (Hasta 4 Pasajeros)</text>
+</svg>
