@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Car, Phone, Mail, MapPin, ShieldCheck, Clock } from "lucide-react";
+import Image from "next/image";
+import { Phone, Mail, MapPin, ShieldCheck, Clock } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
 import { CONTACT_CONFIG } from "@/config/contact";
 import { DISTRICT_RATES } from "@/config/rates";
@@ -11,14 +12,17 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
           {/* Col 1: Brand & Compliance */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
-                <Car className="w-5 h-5" />
+            <Link href="/" className="inline-block group focus:outline-none">
+              <div className=" px-3 py-1.5 rounded-xl shadow-md  inline-flex items-center group-hover:bg-slate-50 transition-all">
+                <Image
+                  src="/logo_green.png"
+                  alt="Taxi Green"
+                  width={160}
+                  height={50}
+                  className="h-8 w-auto object-contain"
+                />
               </div>
-              <span className="text-xl font-bold text-white tracking-tight">
-                TAXI<span className="text-emerald-400">GREEN</span>
-              </span>
-            </div>
+            </Link>
             <p className="text-xs leading-relaxed text-slate-400">
               {BRAND_CONFIG.shortDescription}
             </p>

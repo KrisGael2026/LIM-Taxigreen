@@ -118,12 +118,11 @@ export function QuickQuoteWidget() {
             <Car className="w-3.5 h-3.5 text-emerald-400" />
             <span>{t.vehicleLabel}</span>
           </label>
-          <div className="grid grid-cols-4 gap-1.5">
+          <div className="grid grid-cols-3 gap-1.5">
             {[
               { id: "sedan", label: "Sedán" },
               { id: "suv", label: "SUV" },
               { id: "van", label: "Van" },
-              { id: "vip", label: "VIP" },
             ].map((v) => (
               <button
                 key={v.id}

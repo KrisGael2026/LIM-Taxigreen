@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Phone, Menu, X, Car, Globe, DollarSign } from "lucide-react";
+import Image from "next/image";
+import { Phone, Menu, X, Globe, DollarSign } from "lucide-react";
 import { CONTACT_CONFIG } from "@/config/contact";
 import { generateSimpleWhatsAppLink } from "@/lib/whatsapp/generator";
 import { trackEvent } from "@/lib/analytics/events";
@@ -44,17 +45,16 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-900/40 group-hover:scale-105 transition-transform">
-              <Car className="w-6 h-6 text-white" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5">
-                TAXI<span className="text-emerald-400">GREEN</span>
-              </span>
-              <span className="text-[10px] text-emerald-400/90 font-medium tracking-wider uppercase">
-                Traslados Privados 24/7
-              </span>
+          <Link href="/" className="flex items-center group focus:outline-none">
+            <div className=" px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl shadow-md  group-hover:bg-slate-50 transition-all flex items-center">
+              <Image
+                src="/logo_green.png"
+                alt="Taxi Green"
+                width={160}
+                height={50}
+                priority
+                className="h-7 sm:h-8 w-auto object-contain"
+              />
             </div>
           </Link>
 
